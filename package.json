@@ -1,0 +1,17 @@
+{
+  "name": "drivemedia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DriveMedia: a BMW iDrive 7 multimedia service with its own userspace network engine.",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server/index.js",
+    "test": "node --test --test-timeout=20000 test/*.test.js",
+    "pack": "node tools/pack.js",
+    "fetch-xray": "node tools/fetch-xray.js",
+    "icon": "node tools/icon.js"
+  }
+}

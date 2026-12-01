@@ -1,0 +1,62 @@
+{
+  "id": "dm-drivemedia",
+  "kind": "tool",
+  "version": "0.1.0",
+  "license": "GPL-3.0-or-later",
+  "title": "DriveMedia",
+  "description": "iDrive 7 background service. No YouTube screen: this package has no iDrive app, no video decoder and no car audio. It installs beside RideTube.",
+  "requires": {
+    "mgu-deploy": "0.7.0",
+    "jap-node22": "22.23.4"
+  },
+  "uninstallable": true,
+  "internet": true,
+  "uids": "state/internet-uids",
+  "mguHmi": ["ID7"],
+  "files": [
+    { "path": "start.sh", "from": "start.sh", "mode": "0755" },
+    { "path": "check.sh", "from": "check.sh", "mode": "0755" },
+    { "path": "activate.sh", "from": "activate.sh", "mode": "0755" },
+    { "path": "deactivate.sh", "from": "deactivate.sh", "mode": "0755" },
+    { "path": "LICENSE", "from": "../../LICENSE", "mode": "0644" },
+    { "path": "THIRD_PARTY_NOTICES", "from": "../../THIRD_PARTY_NOTICES", "mode": "0644" },
+    { "path": "XRAY-LICENSE", "from": "../../vendor/xray/linux-x64/LICENSE", "mode": "0644" },
+    { "path": "xray", "from": "../../vendor/xray/linux-x64/xray", "mode": "0755" },
+    { "path": "src/constants.js", "from": "../../src/constants.js", "mode": "0644" },
+    { "path": "src/service.js", "from": "../../src/service.js", "mode": "0644" },
+    { "path": "src/api/handlers.js", "from": "../../src/api/handlers.js", "mode": "0644" },
+    { "path": "src/app/create.js", "from": "../../src/app/create.js", "mode": "0644" },
+    { "path": "src/diagnostics/report.js", "from": "../../src/diagnostics/report.js", "mode": "0644" },
+    { "path": "src/server/index.js", "from": "../../src/server/index.js", "mode": "0644" },
+    { "path": "src/i18n/en.json", "from": "../../src/i18n/en.json", "mode": "0644" },
+    { "path": "src/i18n/ru.json", "from": "../../src/i18n/ru.json", "mode": "0644" },
+    { "path": "src/media/library.js", "from": "../../src/media/library.js", "mode": "0644" },
+    { "path": "src/media/player.js", "from": "../../src/media/player.js", "mode": "0644" },
+    { "path": "src/media/qr.js", "from": "../../src/media/qr.js", "mode": "0644" },
+    { "path": "src/media/safety.js", "from": "../../src/media/safety.js", "mode": "0644" },
+    { "path": "src/media/youtube-auth.js", "from": "../../src/media/youtube-auth.js", "mode": "0644" },
+    { "path": "src/media/ytdlp.js", "from": "../../src/media/ytdlp.js", "mode": "0644" },
+    { "path": "src/network/egress.js", "from": "../../src/network/egress.js", "mode": "0644" },
+    { "path": "src/network/engine.js", "from": "../../src/network/engine.js", "mode": "0644" },
+    { "path": "src/network/errors.js", "from": "../../src/network/errors.js", "mode": "0644" },
+    { "path": "src/network/log.js", "from": "../../src/network/log.js", "mode": "0644" },
+    { "path": "src/network/probe.js", "from": "../../src/network/probe.js", "mode": "0644" },
+    { "path": "src/network/redact.js", "from": "../../src/network/redact.js", "mode": "0644" },
+    { "path": "src/network/sharelink.js", "from": "../../src/network/sharelink.js", "mode": "0644" },
+    { "path": "src/network/store.js", "from": "../../src/network/store.js", "mode": "0644" },
+    { "path": "src/network/supervisor.js", "from": "../../src/network/supervisor.js", "mode": "0644" },
+    { "path": "src/network/xray-config.js", "from": "../../src/network/xray-config.js", "mode": "0644" }
+  ],
+  "check": ["check.sh"],
+  "activate": ["activate.sh"],
+  "deactivate": ["deactivate.sh"],
+  "units": [
+    { "name": "dm-drivemedia.service", "from": "systemd/dm-drivemedia.service" }
+  ],
+  "enable": [
+    { "unit": "dm-drivemedia.service", "target": "multi-user.target" }
+  ],
+  "restart": ["dm-drivemedia.service"],
+  "recmgr": ["dm-drivemedia"],
+  "crashNames": ["xray"]
+}

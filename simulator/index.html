@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveMedia</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <header class="top">
+      <div class="brand"><span class="mark"></span>DriveMedia</div>
+      <div class="status" id="status">…</div>
+      <div class="top-actions">
+        <span id="vehicle-label"></span>
+        <button type="button" data-vehicle="parked" id="veh-parked"></button>
+        <button type="button" data-vehicle="driving" id="veh-driving"></button>
+        <button type="button" data-vehicle="unknown" id="veh-unknown"></button>
+        <button type="button" id="lang">EN</button>
+      </div>
+    </header>
+    <p class="banner" id="banner"></p>
+    <div class="body">
+      <nav class="rail" id="rail"></nav>
+      <main id="main"></main>
+    </div>
+    <footer class="player" id="player" hidden></footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

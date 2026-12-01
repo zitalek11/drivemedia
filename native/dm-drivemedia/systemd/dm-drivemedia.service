@@ -1,0 +1,21 @@
+[Unit]
+Description=DriveMedia network and media service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/var/opt/dm-drivemedia/current/start.sh
+Restart=on-failure
+RestartSec=3
+StartLimitIntervalSec=600
+StartLimitBurst=20
+MemoryMax=256M
+CPUQuota=30%
+LimitNOFILE=1024
+NoNewPrivileges=true
+PrivateTmp=true
+RuntimeDirectory=dm-drivemedia
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+DriveMedia is original source under GPL-3.0-or-later (see LICENSE).
+It is not a copy of RideTube. RideTube's ytd.js, ytfetch.py and ytdec are not included.
+
+Xray-core
+  Copyright (c) The Xray authors and contributors
+  https://github.com/XTLS/Xray-core
+  Mozilla Public License 2.0. The unmodified linux-64 binary from the
+  official v26.11.9 release is shipped beside this program as `xray`.
+  Its license text is XRAY-LICENSE in the tool package.
+  The binary is not combined into the GPL source tree.
+
+yt-dlp
+  https://github.com/yt-dlp/yt-dlp
+  Unlicense. DriveMedia invokes an already installed yt-dlp. The program
+  is not bundled.
+
+jap-node22, mgu-deploy, mgu-python, mgu-render, mgu-uplink
+  Third-party head-unit tools. DriveMedia does not vendor them.
+  The service is started with jap-node22 when that binary is present.
+
+jap-wireproxy
+  Not started and not vendored. Its userspace WireGuard process is a
+  different service and is left untouched.
